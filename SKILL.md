@@ -1,6 +1,7 @@
 ---
 name: frontend-design
 description: Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, or applications. Generates creative, polished code that avoids generic AI aesthetics.
+license: Complete terms in LICENSE.txt
 ---
 
 This skill guides creation of distinctive, production-grade frontend interfaces that avoid generic "AI slop" aesthetics. Implement real working code with exceptional attention to aesthetic details and creative choices.
@@ -39,3 +40,90 @@ Interpret creatively and make unexpected choices that feel genuinely designed fo
 **IMPORTANT**: Match implementation complexity to the aesthetic vision. Maximalist designs need elaborate code with extensive animations and effects. Minimalist or refined designs need restraint, precision, and careful attention to spacing, typography, and subtle details. Elegance comes from executing the vision well.
 
 Remember: Claude is capable of extraordinary creative work. Don't hold back, show what can truly be created when thinking outside the box and committing fully to a distinctive vision.
+
+## Intake Forms — DeskWolf Playbook
+
+When building a public-facing intake / lead-capture form for a DeskWolf property (deskwolf.ai, sites.deskwolf.ai, consult.deskwolf.ai, unmidify.com, or a client site), follow this playbook. It's distilled from the production consult/voice/sites/unmidify intake builds and exists to keep the look cohesive and the integration plumbing predictable.
+
+### Terminology — strict
+
+- **`/intake`** — public-facing inbound inquiry from a stranger or lead. Use this URL and this word.
+- **`/onboarding`** — reserved for paying clients getting started after purchase. Do not use it for prospects.
+- Always add a `308` redirect from `/onboarding` → `/intake` in `vercel.json` to catch stale links.
+
+Public copy never mentions the CRM by name, the list/space, or the word "logged." End users do not need to know the backend.
+
+### Flow shape (4-step luxury intake)
+
+1. **Qualifier** — radio cards with the 2–4 questions that determine fit / segment (e.g. tier, call volume, urgency). Each radio card is a large clickable surface, not a tiny dot.
+2. **Contact** — name, email, company, phone (phone optional unless the offer requires it). Email is required. Honeypot field (`name="website"` or `website_url`, hidden via `position:absolute; left:-9999px`) sits inside this step.
+3. **Engagement** — the qualitative box: goals, current pain, anything-else free text. This is where the lead writes themselves into the pipeline.
+4. **Confirm** — three pills that animate in on submit:
+   - "Confirmation sent" / "Check your inbox"
+   - "Vic notified" / "Reply within 24 hours" (or appropriate owner)
+   - "Complete" / "Marked for review"
+   - On soft-fail (API non-200), the third pill detail becomes "Vic will follow up" — never expose stack traces or "captured via email" infrastructure language.
+
+After confirm, render a **handoff CTA** (NOT an iframe) to the booking page in a new tab. Google Calendar iframes look cheap and clash with premium themes — replace them with a styled button that opens `calendar.app.google/...` in `_blank`.
+
+### Theme adaptation
+
+Each property has a brand color. Build the form once and theme via CSS variables:
+
+```css
+:root {
+  --brand: #D4AF37;        /* consult: gold | voice: #2563EB | sites: #10B981 | unmidify: red */
+  --brand-bright: #F0D472; /* lighter accent for hovers/focus rings */
+  --onyx-0: #050608;       /* deep background */
+  --onyx-1: #0B0D11;       /* card background */
+  --ink: #F5F2EA;          /* primary text */
+}
+```
+
+Typography: pair a **distinctive serif display** (e.g. Cormorant Garamond, Fraunces) with a **clean sans body** (e.g. Inter, only here as body — never display). Step pills, radio card titles, and the big step number use serif. Body text and form inputs use sans. Bump serif sizes generously: radio card title ~20px, step pill name ~19px, big step number ~32px+.
+
+### API — soft-fail integration pattern
+
+Form posts to a Vercel serverless function at `/api/<name>-intake.js`. The handler must:
+
+1. **Always return 200 OK on a valid payload**, even if downstream (ClickUp / Resend) fails. Use `{ ok: true, persisted: false, reason: "..." }` for soft-fail. Leads must never be dropped because of an integration hiccup.
+2. **POST to ClickUp** at `https://api.clickup.com/api/v2/list/{LIST_ID}/task`. The `Authorization` header is the **literal token** — do **NOT** prefix with `Bearer `. This is the #1 ClickUp gotcha.
+3. **POST two emails via Resend in `Promise.all`**: one to the lead (confirmation), one to Vic (notification). Both use the verified DeskWolf domain — `onboarding@deskwolf.ai` is fine to keep as the FROM even on subdomains, since `unmidify.com` and others may not be DNS-verified yet.
+4. **Honeypot check** — if the hidden `website` field is non-empty, return 200 with `{ ok: true, bot: true }` and do nothing else.
+5. **Per-property env vars**:
+   - `CLICKUP_TOKEN` (literal pk_..., shared)
+   - `CLICKUP_<PROPERTY>_LIST_ID` (each Space's ACCOUNTS list — verify routing!)
+   - `RESEND_API_KEY` (shared)
+   - `RESEND_FROM` (e.g. `"DeskWolf Consulting <onboarding@deskwolf.ai>"`)
+   - `BOOKING_URL_<PROPERTY>` (Google Appointment Scheduling link)
+
+**Verify routing after deploy**: send a synthetic POST, grab the returned task ID, query `https://api.clickup.com/api/v2/task/{id}`, confirm the `space` and `list` match the intended property. Misroutes are silent — sites-intake initially landed in the DeskWolf LLC list before this audit caught it.
+
+### Vercel deployment gotchas
+
+- **`cleanUrls: true` + `trailingSlash: false`** in `vercel.json`. Always use **absolute paths** (`/intake`, `/api/foo`) — relative paths 404 from deeper URLs under cleanUrls.
+- **Delete `.vercel/` before first deploy** in any cloned/forked folder, or you'll overwrite the original project's production deployment.
+- **SSO/Deployment Protection is on by default** — every preview returns 401 until you `PATCH /v9/projects/:id` with `{ssoProtection: null}`. The CLI cannot toggle this; use the REST API or dashboard.
+- **Force a redeploy with empty-commit-and-push**, not the CLI. The CLI double-nests the cwd when `rootDirectory` is set server-side:
+  ```
+  git -c user.email=... -c user.name=... commit --allow-empty -m "redeploy" && git push
+  ```
+- For the master monorepo (3 sites in one repo): each site is a separate Vercel project pointing at its subfolder via Project Settings → Root Directory. One push triggers parallel rebuilds.
+
+### Confirmation email — visual rules
+
+- Match the form's theme exactly: same serif headline, same brand color accent strip, same onyx background.
+- Include a single primary CTA (book a call, view next steps) — no marketing soup.
+- Plain-text fallback always present.
+- Send from `<role>@deskwolf.ai` until the property's own domain is DNS-verified in Resend. Silent send failures from unverified domains are the #2 silent-failure trap after ClickUp Bearer.
+
+### File layout (per property)
+
+```
+<property>/
+  intake.html              # form + theme tokens + 4-step flow
+  api/<name>-intake.js     # soft-fail serverless handler
+  vercel.json              # cleanUrls, trailingSlash:false, /onboarding→/intake redirect
+```
+
+Keep the form's CSS local to `intake.html` (or one shared partial). Don't pull in framework UI kits — these forms are vanilla HTML/CSS/JS and the hand-tuned typography is the point.
