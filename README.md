@@ -6,6 +6,7 @@ It's a single `SKILL.md` — a system prompt Claude auto-invokes whenever you as
 
 ## What you get
 
+- Optimizes every build for **desktop and mobile** with explicit viewport checks
 - Commits to a **bold aesthetic direction** before coding (minimal, maximalist, editorial, brutalist, etc.)
 - Picks **distinctive typography** — no Inter, no Arial, no system fonts
 - Treats **motion, spatial composition, and background texture** as first-class concerns

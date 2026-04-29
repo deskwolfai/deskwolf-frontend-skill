@@ -24,6 +24,52 @@ Then implement working code (HTML/CSS/JS, React, Vue, etc.) that is:
 - Cohesive with a clear aesthetic point-of-view
 - Meticulously refined in every detail
 
+## Desktop + Mobile Optimization
+
+Every frontend build must be designed and verified as a two-surface product: desktop for persuasion, scanning, and comparison; mobile for thumb-driven action and fast comprehension. Do not design a desktop page and merely shrink it. Decide what each viewport should prioritize, then implement both intentionally.
+
+### Viewport targets
+
+Design and check at minimum:
+- **Mobile compact**: 360x780
+- **Mobile modern**: 390x844
+- **Tablet / narrow desktop**: 768x1024
+- **Laptop**: 1366x768
+- **Desktop**: 1440x900
+- **Wide desktop**: 1920x1080
+
+Use responsive CSS with meaningful breakpoints based on content pressure, not arbitrary device names. Prefer fluid values with `clamp()`, `minmax()`, `max-width`, `aspect-ratio`, container queries where available, and grid/flex patterns that recompose cleanly.
+
+### Desktop rules
+
+- Desktop layouts should feel composed, not merely centered. Use available width for hierarchy, comparison, supporting proof, and stronger visual rhythm.
+- Avoid over-wide text. Keep long-form reading measures roughly 58-76 characters and use side-by-side structure only when both sides earn the space.
+- Keep primary CTAs visible in the first viewport when the page is conversion-oriented.
+- On wide screens, prevent sections from stretching into sparse, empty bands. Cap inner content widths and add secondary columns, proof blocks, media, or structured whitespace when appropriate.
+- Hover, focus, and active states must exist for interactive elements. Desktop can carry richer motion, but it must not make the layout shift.
+
+### Mobile rules
+
+- Mobile is not a compressed desktop. Reorder content for decision speed: headline, proof/fit signal, primary action, then supporting detail.
+- Use single-column flows by default. Multi-column card grids should collapse into scan-friendly stacked sections with consistent spacing.
+- Keep tap targets at least 44x44px, with enough spacing between adjacent controls.
+- Avoid sticky elements that cover form fields, CTAs, or confirmation states. If a sticky CTA is used, reserve bottom padding so content remains reachable.
+- Never rely on hover-only interactions. Every reveal, tooltip, menu, and card action must have a tap-safe path.
+- Inputs must use mobile-friendly attributes (`type`, `inputmode`, `autocomplete`, `minlength`, `maxlength` where useful) and readable font sizes to avoid awkward zoom behavior.
+- Text must not overflow buttons, cards, nav items, pills, tables, or form labels. Long words and URLs need wrapping rules.
+- Navigation should collapse into a clear mobile pattern with no overlapping logo, links, or CTA. Menus must be keyboard and touch usable.
+
+### Responsive visual QA
+
+Before finishing a frontend task, run the UI and inspect it at the target viewports. Use browser screenshots when available. Fix:
+- Horizontal scrolling caused by overflowing sections, images, code blocks, absolute-positioned effects, or long text.
+- Hero content that consumes the entire mobile viewport without showing the next action or next section.
+- Text collisions, clipped headings, cropped CTAs, unreadable overlays, or layout jumps during animation.
+- Forms whose submit button, validation messages, or confirmation state fall below an awkward fold with no clear progression.
+- Decorative effects that overpower mobile performance, obscure content, or create muddy contrast.
+
+If you cannot run a browser check, state that clearly and still audit the CSS/markup for the issues above.
+
 ## Frontend Aesthetics Guidelines
 
 Focus on:
@@ -65,6 +111,18 @@ Public copy never mentions the CRM by name, the list/space, or the word "logged.
    - On soft-fail (API non-200), the third pill detail becomes "Vic will follow up" — never expose stack traces or "captured via email" infrastructure language.
 
 After confirm, render a **handoff CTA** (NOT an iframe) to the booking page in a new tab. Google Calendar iframes look cheap and clash with premium themes — replace them with a styled button that opens `calendar.app.google/...` in `_blank`.
+
+### Responsive intake requirements
+
+DeskWolf intake forms must feel premium on desktop and frictionless on mobile:
+
+- **Desktop**: Use a two-panel composition when content supports it: left side for brand promise, trust cues, step progress, or offer framing; right side for the active form. Keep the active form visually dominant and avoid nested card stacks.
+- **Mobile**: Collapse to one column with the active step first after the headline. Radio cards become full-width tap surfaces. Step progress remains visible without stealing vertical space.
+- **Form controls**: Inputs, radio cards, textareas, and submit buttons must be comfortable for thumbs, with minimum 44px touch targets and no tiny inline controls.
+- **Keyboard flow**: Mobile keyboards must not hide the active field or submit state. Use correct `autocomplete`, `inputmode`, and input types for email, phone, name, and company.
+- **Confirmation state**: The three confirmation pills must wrap gracefully on mobile and should never require horizontal scrolling.
+- **Booking CTA**: The handoff CTA must be reachable immediately after confirmation on mobile, with enough bottom padding if any sticky UI exists.
+- **QA**: Check the intake at 360px, 390px, 768px, 1366px, and 1440px widths before shipping. The form must have no clipped text, no horizontal overflow, no overlapping progress UI, and no hidden submit button.
 
 ### Theme adaptation
 
