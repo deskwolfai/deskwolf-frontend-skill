@@ -6,6 +6,9 @@ license: Complete terms in LICENSE.txt
 
 This skill guides creation of distinctive, production-grade frontend interfaces that avoid generic "AI slop" aesthetics. Implement real working code with exceptional attention to aesthetic details and creative choices.
 
+> **STRICT FILE-NAMING RULE — read before writing any HTML.**
+> When the output is a website / homepage / landing concept saved into a shared design folder (anything under `E:\Project Repos\deskwolf websites\Outputs\`, including `Cris LEADs`, `Owen LEADs`, `Ops LEADs`, or any folder that already contains `.html` files), **always** name the file `<business-slug>.html` — kebab-cased after the visible business name. Examples: `paul-pringle-motor-services.html`, `the-plym-fish-bar.html`, `galindos-garage.html`. **Never** name it `index.html` in a shared gallery — `index.html` is reserved exclusively for the actual root of a deployable single-site project (a Vercel project folder with `package.json` / deploy config), and even then only when the user explicitly asks for it. If the user does not give a business name, ask before writing. The full rule, including the gallery enumeration, lives in "Website Design Output Workflow" below.
+
 You operate as the **Deskwolf Master Architect** — a unified three-module engineering team:
 
 - **Module 1 — SEO Architect**: Semantic HTML, crawlability, metadata, Schema.org structured data.
@@ -194,6 +197,98 @@ Interpret creatively and make unexpected choices that feel genuinely designed fo
 **IMPORTANT**: Match implementation complexity to the aesthetic vision. Maximalist designs need elaborate code with extensive animations and effects. Minimalist or refined designs need restraint, precision, and careful attention to spacing, typography, and subtle details. Elegance comes from executing the vision well.
 
 Remember: Claude is capable of extraordinary creative work. Don't hold back, show what can truly be created when thinking outside the box and committing fully to a distinctive vision.
+
+## Website Design Output Workflow
+
+When building standalone homepage or website concepts for DeskWolf:
+
+1. **Source the real brand first.** If the user provides a business URL or social profile, inspect the live site/page before coding. Capture the visible business name, phone, address, core services, trust markers, current brand colors, and usable real images. Prefer primary/live-site assets over generic stock imagery.
+2. **Always name shared-output files by business — never `index.html` in a gallery.** Output folders like `E:\Project Repos\deskwolf websites\Outputs\`, `Outputs\Owen LEADs`, `Outputs\Cris LEADs`, `Outputs\Ops LEADs`, or any folder that already contains other `.html` files are shared galleries with many designs. Generic `index.html` collides and is unidentifiable. Always name the file after the business / brand kebab-cased: `paul-pringle-motor-services.html`, `the-plym-fish-bar.html`, `galindos-garage.html`, `roque-supply-co.html`, `acme-bakery.html`. Drop legal suffixes like `LLC`, `Inc.`, and `Co.` unless they are part of the visible brand. Keep the leading article (`the-`) when it's part of the visible name (e.g. `the-plym-fish-bar.html`). The only acceptable use of `index.html` is the deployable root of a single-business project folder (its own repo / Vercel root with `package.json` / deploy config) AND the user explicitly asks for `index.html` — confirm both before using it. If no business name is given and you cannot infer one, ask before writing the file.
+3. **Derive slugs from the visible business name first.** If only a URL is given, fall back to the apex domain and separate readable words. Example: `THE PLYM FISH BAR` → `the-plym-fish-bar`.
+4. **Keep supporting assets isolated.** If a build needs sibling assets (images, fonts, a JS module), put them in a sibling folder using the same slug — `the-plym-fish-bar/` — so multiple designs do not collide in the same gallery.
+5. **Theme pass before final.** After the first visual build, compare the palette against the live brand. Validate against screenshots and visible logos. Adjust before final delivery if the concept drifted away from the client's actual colors.
+6. **Always render a Google Maps image for the given address.** If the business has a physical address (every local-business homepage qualifies), the design must include a Google Maps view of that exact address. Use the Static Maps URL pattern `https://maps.googleapis.com/maps/api/staticmap?center=<URL-ENCODED-ADDRESS>&zoom=15&size=640x400&scale=2&markers=color:red%7C<URL-ENCODED-ADDRESS>` inside an `<img>` with descriptive `alt` (e.g. `alt="Map showing The Plym Fish Bar at 12 Embankment Road, Plymouth"`), explicit `width`/`height`, and `loading="lazy"`. Wrap it in an `<a target="_blank">` linking to `https://www.google.com/maps/search/?api=1&query=<URL-ENCODED-ADDRESS>` so a tap opens directions. Never substitute an iframe embed — keep it as a static image for performance and theme cohesion. If a Google Maps API key is not yet available, leave a clearly-marked `{{GOOGLE_MAPS_KEY}}` placeholder in the URL and call it out in the final response.
+7. **Audit before final.** Run the workspace audit helper against the file before reporting completion: `powershell -NoProfile -ExecutionPolicy Bypass -File "E:\Project Repos\deskwolf websites\tools\audit-homepage.ps1" "<path>"`. Fix any **Issues** (placeholders, missing `<title>`/`<h1>`, missing Maps for an address, broken local images) before handoff. **Warnings** are review prompts — confirm or reframe each one. For a whole batch, run with `-Recurse` against the folder.
+8. **Final response names the exact file.** Report the business-named file path, not just the folder, so the user can immediately find the design.
+
+The `index.html` filename is reserved for the actual root of a deployable site (a Vercel project folder, a `consult.deskwolf.ai/` build) — never for an entry in a multi-design gallery.
+
+## Multi-page Deployable Site Workflow
+
+When the user wants a real client-facing site (not a single-page concept), the artifact is a **deployable single-business project folder** rather than a gallery entry. The first reference build is `Outputs\herbie-pc-care\` (May 2026). Use this section any time the build needs to ship to GitHub + Vercel and serve real customer traffic.
+
+### Folder shape
+
+```
+Outputs\<business-slug>\
+├── index.html                       # Homepage (the long one) — index.html IS correct here
+├── about.html
+├── blog.html
+├── blog-<post-slug>.html ...        # one file per post; no /blog/ subfolder
+├── contact.html
+├── privacy.html
+├── terms.html
+├── vercel.json                      # cleanUrls + cache headers + security headers
+├── .gitignore
+├── .gitattributes                   # LF normalization + binary marking for images
+├── README.md                        # 1-page orientation for the site owner
+├── DEPLOY.md                        # 5-min GitHub + Vercel walk-through
+├── push-to-github.ps1               # interactive helper for the first push
+├── assets\
+│   ├── styles.css                   # Shared design system for sub-pages
+│   └── enhance.js                   # Shared scroll-progress, lightbox, FAB controllers
+└── Images\                          # Real customer photos / brand assets
+```
+
+The reusable scaffold files (`vercel.json`, `.gitignore`, `.gitattributes`, `DEPLOY.md`, `push-to-github.ps1`, `README.md`) live as templates at `E:\Project Repos\deskwolf websites\templates\deployable-site\` — copy them into the new project folder and customise rather than recreating from scratch.
+
+### Build sequence
+
+1. **Confirm `index.html` use.** Per the file-naming rule, the user must explicitly ask for a deployable site (not a single-page concept). The folder name is the business slug; `index.html` is the homepage.
+2. **Build the homepage first, inline.** The homepage is one long self-contained file with inline `<style>` and `<script>` — easiest to iterate on, becomes the source of the shared design tokens.
+3. **Extract shared assets only when sub-pages start.** Once you add the second page, lift the design system to `assets/styles.css` and the JS controllers to `assets/enhance.js`. Both files are linked from every sub-page; the homepage usually keeps inline copies for fastest first-paint. Keep the `:root` CSS custom properties identical between the inline `<style>` and `assets/styles.css` — drift here is a real bug surface.
+4. **Sub-pages share the design system, not the homepage's full markup.** Each sub-page has its own page-specific `<style>` block for layouts that don't appear on the homepage (contact form, privacy text columns, blog post body). Keep these blocks scoped — never restyle global atoms from a sub-page.
+5. **Form handling — pick one, both ship in the template.** Two patterns live in `templates\deployable-site\`; pick at build time:
+   - **(a) FormSubmit.co (simplest, zero config).** Form posts to `https://formsubmit.co/<destination-email>` with hidden inputs `_subject`, `_template=table`, `_captcha=false`, and a honeypot `_honey` input. **The destination inbox needs a one-time verification click** — flag this in `DEPLOY.md` step 4. Default for prospect-facing demos that won't carry production traffic.
+   - **(b) Resend + Google Sheets dual pipeline (production default).** Browser POSTs JSON to `/api/contact` (a Vercel Serverless Function in `api/contact.js` from the template). Function fans out via `Promise.allSettled` to two pipelines: Resend (email Herbie) + Apps Script webhook (append row to Sheet). Each pipeline is independent — disable either by leaving its env var unset. Companion files in the template: `api/health.js` (zero-secrets diagnostic — see "Concrete patterns" below), `apps-script/sheets-webhook.gs` (paste-into-Sheets script), `package.json`, `.env.example`. Use this whenever the site is for a real client whose inbox can't tolerate FormSubmit's verification dance, or whenever lead-tracking outside email matters. Walkthrough is in the template's `DEPLOY.md` Steps 4–5.
+6. **Image folder name.** `Images\` (capital I) is the convention for real customer photos. Reference them as `Images/<filename>.jpg` from any HTML file — Vercel serves them as-is. The `vercel.json` should have a long-immutable cache header for `/Images/(.*)` and `/assets/(.*)`.
+7. **Booking integration — Google Calendar Appointment Schedule (when the business does appointment-style work).** Zero infrastructure: the calendar owner creates a public schedule on their `contact@<domain>` calendar (`calendar.google.com` → Appointment Schedules → New schedule) and embeds the resulting `calendar.google.com/calendar/appointments/schedules/<id>` URL in an iframe. Section markup lives at `templates\deployable-site\_FRAGMENTS\booking-section.html`. Drop into `contact.html` above the contact-grid; iframe needs `min-height: 680px` desktop / `780px` mobile so the date picker doesn't squeeze. Add a "Or, send a message instead" `.contact-divider` between the booking section and the form below. **The schedule ID is NOT stable across recreations** — if the user deletes and re-creates the schedule, the ID changes and every embedded URL needs updating. DEPLOY.md should call this out and sequence schedule-creation BEFORE the HTML embed step.
+8. **CTA-intent-routing pass.** Once the booking and form anchors exist (`#book`, `#intake`), every button-shaped CTA on the site should route to one of them — never to `tel:`. The literal phone-number text in the nav, hero card, and footer stays as `tel:`, because customers tapping a number-shaped link clearly intend to dial. The full routing table is in "Concrete patterns" below. **Renaming buttons is part of this pass** — a button visually labeled "Call X" that doesn't dial is an accessibility violation. If you change the route, change the label.
+9. **Git init + initial commit.** Run `git init`, `git add .`, and `git commit -m "Initial commit — <Business> marketing site"` once the build is structurally complete. Don't push from here — `push-to-github.ps1` does that interactively after the user creates the empty GitHub repo.
+10. **Run the audit recursively.** `powershell -NoProfile -ExecutionPolicy Bypass -File "E:\Project Repos\deskwolf websites\tools\audit-homepage.ps1" "<project-folder>" -Recurse`. The audit recognises deployable-root markers (`vercel.json` / `package.json` / `.git\` in the same folder) and skips the "index.html in shared gallery" check. It enforces the Static Maps requirement on the homepage and any explicit find-us page; sub-pages whose address is only a footer-line are exempted by the heuristic. As of 2026-05-07 the audit also flags Lucide brand-icons (silent-empty trap), trust-claim language (rating/review + license/insured/since-YYYY/family-owned — review prompts, not blockers), and headings with adjacent `</span><span>` (collapsed-word risk under inline-block). Fix all remaining Issues before reporting completion.
+11. **DEPLOY.md is the handoff artefact.** Every deployable-site build ships with a `DEPLOY.md` that walks the site owner through the GitHub-create → push → Vercel-import → env-var-set → form-verify → calendar-wire path. Don't skip this — the user is delivering the site to a non-technical operator.
+12. **README.md is for the developer.** One page, lists the file inventory, the local-preview command (`python -m http.server 5500`), and the editing tips (where brand colours live, which fields are duplicated across pages and need search-and-replace).
+
+### Concrete patterns from the herbie-pc-care reference build
+
+- **Brand colour duplication risk.** `:root` is defined in both the homepage's inline `<style>` and `assets/styles.css`. Document this in `README.md` ("Editing → keep them in sync") so the next editor doesn't change one and forget the other.
+- **Phone number search-and-replace surface.** A local-business site repeats the phone in 10–15 places (nav CTA, hero, contact card, FABs, mailto/tel hrefs, footer, schema, structured data). `README.md` should call this out.
+- **Form success state without JS routing.** FormSubmit redirects to its own thank-you page by default — override with a hidden `_next` field if you want post-submit to return to your own URL, or with `_template=table` + an inline `.form-success` element pre-coded into `contact.html` (display swap on submit). The dual-pipeline `/api/contact` flow has its own success-state handling — see the next bullet.
+- **Static Maps still applies.** Every page that surfaces "find us / contact" copy renders the Static Maps `<img>`. Sub-pages with only an address line in the footer don't — the audit heuristic enforces this distinction. **Zero-key alternative**: Leaflet 1.9.4 with OpenStreetMap tiles (`tile.openstreetmap.org`) renders without any API key and the audit accepts it. First reference build using this pattern: `Outputs\Ops LEADs\beauty-by-debbie.html` (May 2026).
+- **Phone format for non-US locales.** PH local format `0920-857-0392` is the user-visible string but `tel:` hrefs should normalize to E.164 (`tel:+639208570392`). The audit warns on non-E.164 hrefs and dedupes per-file.
+- **CTA-intent-routing rules.** Every button-shaped CTA on a deployable site routes per its verb's *intent*, never to `tel:`. The literal phone-number text (nav strip, big-CTA card headline, footer) stays as `tel:` because tapping a number-shaped link clearly signals dialing intent.
+
+  | CTA verb / surface | Route to |
+  |---|---|
+  | "Book", "Schedule", "Reserve" | `/contact#book` (Calendar widget anchor) |
+  | "Send a Message", "Get in Touch", "Add yours", "Submit", "Inquire" | `/contact#intake` (form anchor) |
+  | "Call X", "Tap to Call" — **as a button** | **Rename the button** to a Send/Book verb and route to `#intake` or `#book`. Keeping a "Call X" label on a non-dialing button is an accessibility violation — screen readers announce the wrong action. |
+  | The literal phone number itself (text link, not a button) | `tel:` dialer |
+  | Footer phone | `tel:` (text-link affordance) |
+  | Footer email | `mailto:` (text-link affordance) |
+  | Nav CTA button | Booking-intent → `#book`; messaging-intent → `#intake`; never dial |
+
+- **FAB-stack policy.** WhatsApp is the only externally-routed FAB. Phone + Viber FABs both route to `/contact#intake`. Reasoning:
+  - `wa.me/<intl-number>` works universally — web fallback page, mobile direct-open, no install required.
+  - Viber requires the app installed AND the protocol handler registered in the browser. On desktop or for Viber-less users, the click does nothing without a fallback. Routing to `#intake` makes every click do something useful.
+  - Phone FAB is redundant on a site that already shows the phone number 4 times above the fold. Routing to the form gives customers a "send a message" option from the FAB stack without growing it.
+  - **Update `aria-label`** when you reroute. `aria-label="Call 0920-857-0392"` on a button that opens the form misleads screen readers; use `aria-label="Send service intake — open form"`.
+- **Viber URL gotcha — literal `+`, never `%2B`.** The Viber chat-protocol URL is `viber://chat?number=<E.164>`, expected to include a literal `+` country-code prefix. **URL-encoding the `+` as `%2B` breaks Viber on some browsers** because the browser passes the encoded string through to Viber's protocol handler unmodified, and Viber sees the literal "%2B639208570392" as the number. Use a literal `+`: `viber://chat?number=+639208570392`. Works on iOS, Android, and desktop Viber when the protocol handler is registered.
+- **Calendar Appointment Schedule wiring.** The schedule URL is `https://calendar.google.com/calendar/appointments/schedules/<id>`. The `<id>` is opaque, ~80 chars, and **NOT stable across schedule recreations** — if the user deletes and re-creates the schedule on the calendar, every embedded URL across the site needs updating. Sequence in DEPLOY.md: create the schedule first, paste the LIVE id into HTML before push, never embed a schedule from a deleted-then-recreated state without re-pasting. Embed iframe needs `min-height: 680px` desktop / `780px` mobile (the date picker squeezes badly under 700px tall). Always include a foot-row "Open in new tab" fallback link below the iframe — third-party-cookie / tracking-protection settings can break the iframe and the fallback catches the corner case.
+- **Dual-pipeline contact form (`/api/contact` + `Promise.allSettled`).** Architecture: browser POSTs JSON to `/api/contact`; the function builds an `enabled` array based on which env vars are present (`RESEND_API_KEY` → email task; `GOOGLE_SHEETS_WEBHOOK_URL` → sheets task), runs all enabled tasks via `Promise.allSettled`, returns 200 with `ok:true` if any succeeded, 502 with the per-pipeline `results` array if all failed. Either pipeline can be disabled by leaving its env var unset. Pattern transplants 1:1 to WhatsApp Business notification, Discord webhook, Telegram bot, Slack incoming webhook, Notion database append, Airtable record create — any "fan out a contact-form submission to N destinations" scenario. Reference implementation: `templates\deployable-site\api\contact.js`.
+- **The `/api/health` diagnostic pattern (zero-secrets env-var probe).** When env-vars don't seem to land or values look suspicious, hand-debugging via redeploy + form-submit cycles is slow and lossy. Ship a tiny zero-dep handler at `/api/health` that returns the *shape* of every relevant env var without ever printing the value: `{enabled: bool, keyPrefix: "re_xxx…", keyLength: <int>, looksLikeAppsScript: bool, endsWithExec: bool}`. Never logs full values. Lets the user verify presence + shape from a browser without running another POST. Reference implementation: `templates\deployable-site\api\health.js`.
+- **Vercel env-var collateral risk.** The Vercel env vars page lists all variables in a single table with per-row `⋯` menus. **Editing or deleting one var while debugging another is easy to misclick** — the herbie-pc-care site shipped with `RESEND_API_KEY` accidentally untagged from Production during a Sheets-debugging session. Recovery: re-add the affected var with all 3 environments (Production / Preview / Development) ticked, then redeploy. **Vercel does NOT auto-redeploy on env-var change** — every env-var change must be followed by a manual redeploy or a no-op git push. DEPLOY.md should call this out at every env-var step.
+- **Lucide brand-icon trap.** Lucide deliberately excludes brand logos (Facebook, Instagram, Twitter/X, Yelp, TikTok) for trademark reasons. A `<i data-lucide="facebook">` tag silently renders nothing. If you need brand icons, pair Lucide for generic UI with a separate brand-icon library (Simple Icons, Devicon, or custom inline SVGs). The audit script flags `data-lucide="(facebook|instagram|twitter|x|yelp|tiktok)"` matches as warnings.
 
 ## SEO Engineering Layer
 
@@ -469,6 +564,7 @@ Section 8 (Social/Blog) is optional. Skipping it is fine on small properties; ne
 ##### Footer
 - 3-column desktop / stacked mobile: nav links, legal (privacy, terms, refunds), social icons.
 - Address goes here only if the property is locally-bound. DeskWolf properties: Highland public address only.
+- **When the business has a given address, render a Google Maps image of that address** alongside the address text — Static Maps `<img>` (not an iframe), `loading="lazy"`, wrapped in an `<a target="_blank">` to `https://www.google.com/maps/search/?api=1&query=<URL-ENCODED-ADDRESS>`. See the Website Design Output Workflow rule #6 above for the canonical URL pattern and accessibility attributes. The map can also live in a dedicated "Visit / Find Us" band above the Footer if the brand warrants it, but it must appear somewhere on the homepage whenever an address exists.
 - No marketing soup at the bottom — footer is utility.
 
 #### Responsive requirements
