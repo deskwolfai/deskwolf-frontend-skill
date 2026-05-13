@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0D0D">
+<title>Built Different Carriers | Cargo Van Moving &amp; Pickup in IE, LA, OC</title>
+<meta name="description" content="One-driver cargo van service for furniture pickup, small moves, appliance hauling, and IKEA, Costco, and Home Depot deliveries across the Inland Empire, Los Angeles, and Orange County. Same-day availability. Call or text 909-965-7308.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://builtdifferentcarriers.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Built Different Carriers | Cargo Van Moving &amp; Pickup">
+<meta property="og:description" content="One driver, one van. Fast, reliable, affordable pickups and small moves across IE, LA, and OC. Call or text 909-965-7308.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow:wght@400;500;600;700;800&amp;family=Barlow+Condensed:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #0D0D0D;
+    --asphalt: #161616;
+    --steel: #2A2A2A;
+    --concrete: #6B6B6B;
+    --paper: #F4F1EB;
+    --paper-2: #EAE6DC;
+    --blood: #D6342B;
+    --blood-dark: #A52419;
+    --blood-bright: #F04A3F;
+    --maxw: 1280px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body, h1, h2, h3, h4, p, ul, figure { margin: 0; padding: 0; }
+  ul { list-style: none; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+
+  :focus-visible { outline: 3px solid var(--blood); outline-offset: 3px; }
+
+  /* TOP STRIP */
+  .top-strip {
+    background: var(--ink);
+    color: var(--paper);
+    border-bottom: 4px solid var(--blood);
+    padding: 12px 24px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .top-strip .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+  }
+  .top-strip .brand .wings { color: var(--blood); }
+  .top-strip .phone { display: inline-flex; align-items: center; gap: 8px; }
+  .top-strip .phone-num { color: var(--blood-bright); }
+  .top-strip .phone-num:hover { color: var(--paper); }
+
+  /* HERO */
+  .hero {
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    padding: 88px 24px 110px;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -240px;
+    right: -360px;
+    width: 900px;
+    height: 900px;
+    background: radial-gradient(circle at center, rgba(214, 52, 43, 0.07), transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(45deg, transparent 0 14px, rgba(13,13,13,0.018) 14px 15px);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: var(--maxw); margin: 0 auto; position: relative; z-index: 1; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 14px;
+    color: var(--blood);
+    margin-bottom: 28px;
+  }
+  .eyebrow::before { content: ""; width: 36px; height: 3px; background: var(--blood); }
+
+  .hero h1 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: clamp(48px, 9.5vw, 140px);
+    line-height: 0.92;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    color: var(--ink);
+    max-width: 14ch;
+  }
+  .hero h1 .red { color: var(--blood); }
+
+  .hero-sub {
+    font-size: clamp(17px, 1.7vw, 21px);
+    line-height: 1.5;
+    margin-top: 32px;
+    max-width: 60ch;
+    color: var(--steel);
+    font-weight: 500;
+  }
+  .hero-sub strong { color: var(--ink); font-weight: 700; }
+
+  .area-pills { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .area-pills .pill {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 13px;
+    padding: 8px 14px;
+    border: 2px solid var(--ink);
+  }
+  .area-pills .pill.alt { background: transparent; color: var(--ink); }
+  .area-pills .pill.red { background: var(--blood); border-color: var(--blood); color: var(--paper); }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 44px;
+    align-items: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: clamp(18px, 2vw, 22px);
+    padding: 18px 28px;
+    border: 3px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    min-height: 56px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+    box-shadow: 6px 6px 0 var(--blood);
+  }
+  .btn:hover, .btn:focus-visible {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--blood);
+    outline: none;
+  }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--blood); }
+  .btn.primary { background: var(--blood); border-color: var(--blood); box-shadow: 6px 6px 0 var(--ink); }
+  .btn.primary:hover, .btn.primary:focus-visible { box-shadow: 8px 8px 0 var(--ink); }
+  .btn.primary:active { box-shadow: 2px 2px 0 var(--ink); }
+  .btn .icon { width: 22px; height: 22px; flex-shrink: 0; }
+
+  /* SECTIONS */
+  section { padding: clamp(72px, 10vw, 120px) 24px; position: relative; }
+  .section-inner { max-width: var(--maxw); margin: 0 auto; }
+
+  .section-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 56px; }
+  .section-head h2 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: clamp(40px, 6vw, 84px);
+    line-height: 0.95;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+  }
+  .section-head .lead {
+    font-size: clamp(16px, 1.4vw, 19px);
+    max-width: 62ch;
+    color: var(--steel);
+    line-height: 1.55;
+    font-weight: 500;
+    margin-top: 8px;
+  }
+
+  /* SERVICES */
+  .services { background: var(--paper); }
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border: 4px solid var(--ink);
+  }
+  .service-card {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 36px 32px;
+    border: 2px solid var(--ink);
+    position: relative;
+  }
+  .service-card:nth-child(2), .service-card:nth-child(3) {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .service-card .icon-wrap {
+    width: 56px;
+    height: 56px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--blood);
+    color: var(--paper);
+    margin-bottom: 24px;
+  }
+  .service-card:nth-child(2) .icon-wrap,
+  .service-card:nth-child(3) .icon-wrap { background: var(--ink); }
+  .service-card .icon-wrap svg { width: 30px; height: 30px; }
+  .service-card h3 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    letter-spacing: 0.01em;
+  }
+  .service-card p {
+    font-size: 16px;
+    line-height: 1.55;
+    opacity: 0.88;
+    max-width: 38ch;
+  }
+
+  /* HOW */
+  .how {
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 6px solid var(--blood);
+    border-bottom: 6px solid var(--blood);
+  }
+  .how .section-head h2 { color: var(--paper); }
+  .how .section-head .lead { color: var(--paper-2); opacity: 0.72; }
+  .how .eyebrow { color: var(--blood-bright); }
+  .how .eyebrow::before { background: var(--blood-bright); }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .step { border-top: 3px solid var(--blood); padding-top: 24px; }
+  .step .num {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: 96px;
+    line-height: 0.85;
+    color: var(--blood);
+    display: block;
+    margin-bottom: 16px;
+  }
+  .step h3 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: 28px;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+  }
+  .step p { font-size: 16px; line-height: 1.55; color: var(--paper-2); opacity: 0.78; }
+
+  /* WHY */
+  .why { background: var(--paper); }
+  .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .why-card {
+    padding: 36px 32px;
+    border-bottom: 3px solid var(--ink);
+    border-right: 3px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .why-card:nth-child(2n) { border-right: 0; }
+  .why-card:nth-last-child(-n+2) { border-bottom: 0; }
+  .why-card .check {
+    width: 44px;
+    height: 44px;
+    background: var(--blood);
+    color: var(--paper);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .why-card .check svg { width: 22px; height: 22px; }
+  .why-card h3 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: 28px;
+    text-transform: uppercase;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .why-card p { font-size: 16px; line-height: 1.55; color: var(--steel); }
+
+  /* COVERAGE */
+  .coverage { background: var(--paper-2); position: relative; }
+  .coverage .section-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .coverage h2 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: clamp(40px, 6vw, 84px);
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+  .coverage h2 .strike {
+    background: var(--blood);
+    color: var(--paper);
+    padding: 0 12px;
+    display: inline-block;
+    margin-right: 4px;
+  }
+  .area-list {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+  }
+  .area-list li {
+    font-family: 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(13, 13, 13, 0.25);
+  }
+  .disclosure {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 32px;
+    border-left: 6px solid var(--blood);
+  }
+  .disclosure h3 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: 26px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    color: var(--blood-bright);
+  }
+  .disclosure p { font-size: 16px; line-height: 1.6; color: var(--paper-2); }
+  .disclosure p + p { margin-top: 14px; }
+
+  /* FAQ */
+  .faq { background: var(--paper); }
+  .faq-list { border-top: 3px solid var(--ink); }
+  .faq-item { border-bottom: 3px solid var(--ink); }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 24px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: clamp(20px, 2.4vw, 28px);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary .toggle {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background: var(--ink);
+    color: var(--paper);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Anton', sans-serif;
+    font-size: 24px;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .faq-item[open] summary .toggle { transform: rotate(45deg); background: var(--blood); }
+  .faq-item .answer {
+    padding: 0 0 26px;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 70ch;
+    color: var(--steel);
+  }
+
+  /* FINAL CTA */
+  .final {
+    background: var(--blood);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+  .final::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(-45deg, transparent 0 30px, rgba(0,0,0,0.06) 30px 31px);
+    pointer-events: none;
+  }
+  .final .section-inner { position: relative; z-index: 1; }
+  .final .eyebrow { color: var(--ink); }
+  .final .eyebrow::before { background: var(--ink); }
+  .final h2 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: clamp(52px, 10vw, 144px);
+    line-height: 0.9;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .final h2 .underline {
+    text-decoration: underline;
+    text-decoration-color: var(--ink);
+    text-decoration-thickness: 8px;
+    text-underline-offset: 8px;
+  }
+  .final p {
+    font-size: clamp(18px, 2vw, 22px);
+    max-width: 52ch;
+    margin-bottom: 36px;
+    font-weight: 500;
+  }
+  .final .btn {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.28);
+  }
+  .final .btn:hover, .final .btn:focus-visible {
+    transform: translate(-2px, -2px);
+    box-shadow: 10px 10px 0 rgba(0,0,0,0.32);
+  }
+  .final .btn.text {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.18);
+  }
+
+  /* FOOTER */
+  footer { background: var(--ink); color: var(--paper); padding: 56px 24px 32px; }
+  .footer-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 40px;
+  }
+  .footer-inner h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 13px;
+    margin-bottom: 14px;
+    color: var(--concrete);
+    font-weight: 700;
+  }
+  .footer-inner .brand {
+    font-family: 'Anton', sans-serif;
+    font-size: 32px;
+    line-height: 1;
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+  .footer-inner .brand .wings { color: var(--blood); }
+  .footer-inner .tagline {
+    color: var(--paper-2);
+    opacity: 0.78;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 38ch;
+  }
+  .footer-inner .phone-big {
+    font-family: 'Anton', sans-serif;
+    font-size: 30px;
+    color: var(--blood-bright);
+    display: block;
+    line-height: 1;
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+  }
+  .footer-inner ul { display: flex; flex-direction: column; gap: 8px; }
+  .footer-inner li { font-size: 15px; color: var(--paper-2); opacity: 0.85; }
+  .footer-inner a:hover { color: var(--blood-bright); }
+  .footer-bottom {
+    max-width: var(--maxw);
+    margin: 48px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--steel);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    color: var(--concrete);
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* MOBILE */
+  @media (max-width: 880px) {
+    .service-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 28px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .why-card { border-right: 0; border-bottom: 3px solid var(--ink); }
+    .why-card:last-child { border-bottom: 0; }
+    .coverage .section-inner { grid-template-columns: 1fr; gap: 36px; }
+    .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .top-strip .phone { display: none; }
+    .hero { padding: 56px 20px 80px; }
+    section { padding: 64px 20px; }
+    .cta-row .btn { flex: 1 1 100%; }
+    .area-list { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .hero h1 { font-size: clamp(40px, 13vw, 64px); }
+    .step .num { font-size: 76px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-strip" role="banner">
+  <span class="brand">
+    <span class="wings" aria-hidden="true">&laquo;&laquo;</span>
+    Built Different Carriers
+    <span class="wings" aria-hidden="true">&raquo;&raquo;</span>
+  </span>
+  <span class="phone">
+    Call or Text
+    <a class="phone-num" href="tel:+19099657308" aria-label="Call 909 965 7308">909.965.7308</a>
+  </span>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <p class="eyebrow">Cargo Van Moving &amp; Pickup &middot; IE / LA / OC</p>
+    <h1>Big enough <span class="red">to haul.</span><br>Small enough <span class="red">to text.</span></h1>
+    <p class="hero-sub">One driver. One van. <strong>Same-day pickups</strong> for furniture, appliances, IKEA hauls, Marketplace finds, dorm moves, and store deliveries across the Inland Empire, Los Angeles, and Orange County. If it fits in the van, it goes today.</p>
+    <div class="area-pills" aria-label="Service area">
+      <span class="pill red">IE</span>
+      <span class="pill">LA</span>
+      <span class="pill alt">OC</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn primary" href="tel:+19099657308" aria-label="Tap to call 909 965 7308">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.34 1.9.66 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.54 2.81.66A2 2 0 0 1 22 16.92z"/></svg>
+        Tap to Call 909.965.7308
+      </a>
+      <a class="btn" href="sms:+19099657308" aria-label="Text 909 965 7308 for a quote">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Text for a Quote
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="services" aria-labelledby="services-h">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">What Gets Hauled</p>
+      <h2 id="services-h">Cargo van service<br>for the stuff that<br>won&rsquo;t fit in your car.</h2>
+      <p class="lead">Marketplace finds. Single-room moves. Washer-dryer swaps. Big-box store runs. If it fits in a high-roof cargo van and one person can lift their side, it&rsquo;s a job.</p>
+    </div>
+    <div class="service-grid">
+      <article class="service-card">
+        <div class="icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V8a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v3"/><path d="M21 12V8a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v3"/><path d="M3 14h18v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3z"/><path d="M9 11h6"/><path d="M5 19v2"/><path d="M19 19v2"/></svg>
+        </div>
+        <h3>Furniture Pickup</h3>
+        <p>Couches, dressers, dining tables, bed frames. Facebook Marketplace, OfferUp, Craigslist, estate sales, thrift stores. The lift is on the van, the favors stay off your friends.</p>
+      </article>
+      <article class="service-card">
+        <div class="icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>
+        </div>
+        <h3>Small Moves</h3>
+        <p>Studio apartments. A single bedroom. Storage unit cleanouts. Dorm move-ins. The van fits roughly the contents of one room, plus the box of stuff you swore you would deal with last week.</p>
+      </article>
+      <article class="service-card">
+        <div class="icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="5"/><circle cx="12" cy="14" r="2"/><circle cx="8" cy="6" r="0.6" fill="currentColor"/><circle cx="12" cy="6" r="0.6" fill="currentColor"/></svg>
+        </div>
+        <h3>Appliance Pickup</h3>
+        <p>Washers, dryers, mini fridges, microwaves, dishwashers. New buys from the store, used finds from a friend. Light to medium appliances, with blankets and straps on board.</p>
+      </article>
+      <article class="service-card">
+        <div class="icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <h3>Store Deliveries</h3>
+        <p>IKEA flat-packs, Home Depot lumber and tile, Costco hauls, Lowe&rsquo;s patio orders, plant nursery runs. Skip the rental counter and the mileage charge.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="how" aria-labelledby="how-h">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">How It Works</p>
+      <h2 id="how-h">Text. Quote. Done.</h2>
+      <p class="lead">Most pickups go from text to completed haul inside the same day. No rental counters, no mileage fees, no shifty estimate that triples on arrival.</p>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="num">01</span>
+        <h3>Send the details</h3>
+        <p>Text a photo of the item, the pickup address, and the drop-off zip. Or just call. Whichever is faster for you.</p>
+      </li>
+      <li class="step">
+        <span class="num">02</span>
+        <h3>Get a flat quote</h3>
+        <p>You hear back with a flat number, usually inside a few minutes. The number on the text is the number you pay.</p>
+      </li>
+      <li class="step">
+        <span class="num">03</span>
+        <h3>Get it moved</h3>
+        <p>Same-day or next-day pickup, on a window that works for you. Heads-up text on arrival, confirmation on drop-off.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="why" aria-labelledby="why-h">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">Why Built Different</p>
+      <h2 id="why-h">Less hassle. Less hidden cost.<br>More stuff in the van.</h2>
+    </div>
+    <div class="why-grid">
+      <article class="why-card">
+        <span class="check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        <h3>One-person service</h3>
+        <p>The same driver who quotes the job picks it up. No subcontractors, no day-laborer reshuffles, no &ldquo;the other guy will call you back.&rdquo;</p>
+      </article>
+      <article class="why-card">
+        <span class="check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        <h3>Flexible scheduling</h3>
+        <p>Same-day windows when the calendar allows. Next-day when it doesn&rsquo;t. Evening and weekend pickups across all three counties.</p>
+      </article>
+      <article class="why-card">
+        <span class="check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        <h3>Honest flat quotes</h3>
+        <p>One number, sent by text before the van leaves. No surprise mileage, no fuel surcharge, no &ldquo;heavy item&rdquo; tax at the curb.</p>
+      </article>
+      <article class="why-card">
+        <span class="check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        <h3>Careful handling</h3>
+        <p>Blankets, straps, and a clean van bed. Items get loaded the way you&rsquo;d load them if it were your own dresser.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="coverage" aria-labelledby="coverage-h">
+  <div class="section-inner">
+    <div>
+      <p class="eyebrow">Service Area</p>
+      <h2 id="coverage-h">Serving <span class="strike">IE</span> <span class="strike">LA</span> <span class="strike">OC</span></h2>
+      <ul class="area-list" aria-label="Cities served">
+        <li>Riverside</li>
+        <li>San Bernardino</li>
+        <li>Ontario</li>
+        <li>Rancho Cucamonga</li>
+        <li>Fontana</li>
+        <li>Pomona</li>
+        <li>Los Angeles</li>
+        <li>Long Beach</li>
+        <li>Pasadena</li>
+        <li>Anaheim</li>
+        <li>Santa Ana</li>
+        <li>Irvine</li>
+      </ul>
+    </div>
+    <aside class="disclosure" aria-labelledby="dis-h">
+      <h3 id="dis-h">One-person service. Here&rsquo;s what that means.</h3>
+      <p>The van is run by a single driver, so jobs are sized for items one person can carry their side of. Best fit: furniture, appliances, dorm and apartment moves, and store pickups.</p>
+      <p>If a job calls for a three-person crew, a piano dolly, or full-house contents, this is the wrong van. Send the details anyway and you&rsquo;ll get a straight answer either way.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="faq-h">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">Common Questions</p>
+      <h2 id="faq-h">Before you tap call.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>How much does a pickup cost?<span class="toggle" aria-hidden="true">+</span></summary>
+        <div class="answer">Pricing is flat per job, quoted by text before the van leaves. Small in-town pickups typically start around $60. Longer hauls across counties and multi-stop jobs go up from there. The number on your text is the number you pay.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Will you help carry it up or down stairs?<span class="toggle" aria-hidden="true">+</span></summary>
+        <div class="answer">Yes, for items one person can handle their side of (sofas, dressers, washers, IKEA boxes). For couches that need three or four people, a crew-based mover is the right call. Send a photo and you&rsquo;ll get a straight answer.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Can you pick something up from Marketplace, OfferUp, or a store?<span class="toggle" aria-hidden="true">+</span></summary>
+        <div class="answer">Yes. Text the seller&rsquo;s address (or the store and pickup ticket), your drop-off address, and a photo of the item. Same-day pickups are common when the seller has windows open.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Are you insured?<span class="toggle" aria-hidden="true">+</span></summary>
+        <div class="answer">Yes. Commercial auto with cargo coverage for items on board. A current certificate of insurance can be sent ahead of pickup if a building or HOA needs one.</div>
+      </details>
+      <details class="faq-item">
+        <summary>How big is the van? What fits?<span class="toggle" aria-hidden="true">+</span></summary>
+        <div class="answer">High-roof cargo van. Roughly the contents of a single room, or a couch plus a dresser plus a few boxes. Most appliances and IKEA flat-packs fit easily. Send a photo if you&rsquo;re unsure and you&rsquo;ll get a yes or no before booking.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Do you take same-day jobs?<span class="toggle" aria-hidden="true">+</span></summary>
+        <div class="answer">Often, yes. Same-day availability depends on what&rsquo;s already on the calendar. Text early in the day for the best shot at an afternoon window.</div>
+      </details>
+      <details class="faq-item">
+        <summary>What about really heavy items, pianos, or full-house moves?<span class="toggle" aria-hidden="true">+</span></summary>
+        <div class="answer">Not the right van for those. Anything that calls for three or four people, a piano dolly, or a full 26-foot truck is better handled by a crew-based mover. Honest answer beats a job done badly.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="final" aria-labelledby="final-h">
+  <div class="section-inner">
+    <p class="eyebrow">Let&rsquo;s get it moving.</p>
+    <h2 id="final-h">Send the address.<br><span class="underline">Move it today.</span></h2>
+    <p>Pickups across the Inland Empire, Los Angeles, and Orange County. Same-day windows available. One driver, one van, one flat quote.</p>
+    <div class="cta-row">
+      <a class="btn" href="tel:+19099657308" aria-label="Tap to call 909 965 7308">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.34 1.9.66 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.54 2.81.66A2 2 0 0 1 22 16.92z"/></svg>
+        Tap to Call 909.965.7308
+      </a>
+      <a class="btn text" href="sms:+19099657308" aria-label="Text 909 965 7308 instead">
+        Text Instead
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="brand"><span class="wings" aria-hidden="true">&laquo;&laquo;</span> Built Different Carriers <span class="wings" aria-hidden="true">&raquo;&raquo;</span></div>
+      <p class="tagline">One-driver cargo van for furniture, appliance, and small-move pickups across the Inland Empire, Los Angeles, and Orange County.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a class="phone-big" href="tel:+19099657308" aria-label="Call 909 965 7308">909.965.7308</a>
+      <ul>
+        <li><a href="tel:+19099657308">Call to book</a></li>
+        <li><a href="sms:+19099657308">Text a photo for a quote</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Service Area</h4>
+      <ul>
+        <li>Inland Empire</li>
+        <li>Los Angeles County</li>
+        <li>Orange County</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="yr">2026</span> Built Different Carriers</span>
+    <span>Fast. Reliable. Affordable.</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var y = document.getElementById('yr');
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MovingCompany",
+  "name": "Built Different Carriers",
+  "description": "One-driver cargo van service for furniture pickup, small moves, appliance hauling, and store deliveries across the Inland Empire, Los Angeles, and Orange County.",
+  "telephone": "+1-909-965-7308",
+  "priceRange": "$$",
+  "areaServed": [
+    {"@type": "AdministrativeArea", "name": "Inland Empire"},
+    {"@type": "AdministrativeArea", "name": "Los Angeles County"},
+    {"@type": "AdministrativeArea", "name": "Orange County"}
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Cargo Van Services",
+    "itemListElement": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Furniture Pickup", "description": "Marketplace, OfferUp, and store furniture pickups."}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Small Moves", "description": "Apartments, single rooms, storage units, and dorms."}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Appliance Pickup", "description": "Washers, dryers, mini fridges, and other light to medium appliances."}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Store Deliveries", "description": "IKEA, Home Depot, Costco, and other big-box store hauls."}}
+    ]
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+1-909-965-7308",
+    "contactType": "customer service",
+    "availableLanguage": ["English", "Spanish"]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How much does a pickup cost?", "acceptedAnswer": {"@type": "Answer", "text": "Pricing is flat per job, quoted by text before the van leaves. Small in-town pickups typically start around $60. Longer hauls and multi-stop jobs go up from there. The number on your text is the number you pay."}},
+    {"@type": "Question", "name": "Will you help carry it up or down stairs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for items one person can handle their side of (sofas, dressers, washers, IKEA boxes). For couches that need three or four people, a crew-based mover is the right call."}},
+    {"@type": "Question", "name": "Can you pick something up from Marketplace, OfferUp, or a store?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Text the seller address (or the store and pickup ticket), your drop-off address, and a photo of the item. Same-day pickups are common."}},
+    {"@type": "Question", "name": "Are you insured?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Commercial auto with cargo coverage for items on board. Certificates of insurance are available on request before pickup."}},
+    {"@type": "Question", "name": "How big is the van? What fits?", "acceptedAnswer": {"@type": "Answer", "text": "High-roof cargo van. Roughly the contents of a single room. Most appliances and IKEA flat-packs fit easily."}},
+    {"@type": "Question", "name": "Do you take same-day jobs?", "acceptedAnswer": {"@type": "Answer", "text": "Often, yes. Same-day availability depends on calendar load. Text early in the day for the best shot at an afternoon window."}},
+    {"@type": "Question", "name": "What about really heavy items, pianos, or full-house moves?", "acceptedAnswer": {"@type": "Answer", "text": "Not the right van for those. Anything that calls for three or four people, a piano dolly, or a full 26-foot truck is better handled by a crew-based mover."}}
+  ]
+}
+</script>
+
+</body>
+</html>
