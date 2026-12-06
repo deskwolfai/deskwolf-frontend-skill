@@ -461,7 +461,7 @@ Keep the form's CSS local to `intake.html` (or one shared partial). Don't pull i
 
 ## Page Funnel Playbooks — DeskWolf
 
-When building a public marketing page for a DeskWolf property, follow one of two playbooks below depending on the page's job. These compose with — they do not replace — the SEO Engineering Layer, the Mobile Three-Layer Audit, the Performance Budget Report, or the Intake Forms playbook above. Universal rules apply to both. Then pick HOME or LANDING based on the decision matrix.
+When building a public marketing page for a DeskWolf property, follow one of the playbooks below depending on the page's job. Client sites for local service businesses use the LOCAL playbook. These compose with — they do not replace — the SEO Engineering Layer, the Mobile Three-Layer Audit, the Performance Budget Report, or the Intake Forms playbook above. Universal rules apply to HOME and LANDING. Then pick HOME, LANDING or LOCAL based on the decision matrix.
 
 ### Which playbook to use
 
@@ -473,16 +473,18 @@ When building a public marketing page for a DeskWolf property, follow one of two
 | Waitlist / pre-launch wall | LANDING (stripped 2-section variant) | `unmidify.com/` |
 | Full launch site | LANDING (full 14 sections) | `unmidify.com/index-launch` |
 | Lead-capture form page | Intake Forms playbook (above) | `/intake` |
+| Client site for a local service business | LOCAL | `herbie-pc-care`, a CPA firm, a plumber, a barbershop |
 
 Three tells to disambiguate fast:
 
 - **Nav with 3+ destinations → HOME.** Landing pages have no nav, or only "logo + login."
 - **More than one CTA destination → HOME.** Landing pages funnel everything to one repeated CTA.
 - **Path is `/industries/<x>` or `/<offer-slug>` and not root → LANDING.**
+- **Client (not a DeskWolf property) with a street address or service area, selling appointments or jobs → LOCAL.**
 
 ### Universal funnel rules
 
-These apply to both HOME and LANDING:
+These apply to both HOME and LANDING. LOCAL client sites follow the Multi-page Deployable Site Workflow instead (shared `assets/styles.css`, client brand colors, booking widget on `/contact#book`), so the single-file, gold, and no-iframe rules below do not apply to them:
 
 - **Single-file pages.** One `index.html`, one inline `<style>`, one inline `<script>`. No framework UI kits. Vanilla HTML/CSS/JS — hand-tuned typography is the point.
 - **Money moments use gold.** Pricing reveal, primary CTA, "Book a Call" button = `--brand: #D4AF37`. Non-money CTAs stay neutral ink. Property-specific overrides: voice = blue, sites = green, unmidify = red. Theme tokens are already defined in the Intake Forms — Theme adaptation block above. Reuse them.
@@ -724,3 +726,158 @@ For properties with one offer and no separate sales page (currently `consult.des
 - Compress Bonuses into the Pricing section rather than as a separate block. The premium consulting offer doesn't read well with a stack of bonus boxes; fold bonus value into the offer description.
 - Premium black/gold theme is non-negotiable. `--brand: #D4AF37` carries the entire money moment.
 - Booking handoff goes to the consult-specific extended-hours Google Appointment Scheduling page, not the standard `/meet-vic`.
+
+### Local Service Business Playbook
+
+A local service site sells a person and a service to people in a specific area: accountants, plumbers, barbers, contractors, clinics, repair shops. Use LOCAL for any client build where the customer picks a provider near them and the conversion is a booking, a call, or a quote request. It is a multi-page site, so it ships through the Multi-page Deployable Site Workflow above.
+
+The structure comes from a CPA-firm reference site the team reviewed in December 2026. Its page flow was strong; its on-page SEO scored 37/100. The sequences below keep the flow. The "SEO floor" further down closes every gap that audit found.
+
+LOCAL sets structure only. The look still comes from Design Thinking and the Theme pass (Website Design Output Workflow rule #5): the client's own colors, type and photos. Never reuse the reference site's palette, typefaces, or copy, and never carry one client's look into another client's build.
+
+#### Confirm before building
+
+Ask for anything missing. Never invent these.
+
+- Exact business name, address or service area, phone, email, hours (NAP)
+- The 3–6 services they sell, in the customer's words
+- The 2–3 customer types they serve
+- The one action a visitor should take (book, call, request a quote)
+- Target cities or neighborhoods
+- Booking tool, license numbers, real reviews, real photos of the owner and team
+
+#### Site map
+
+Seven to nine pages, flat files per the Multi-page folder shape:
+
+| Page | File | Job |
+|---|---|---|
+| Home | `index.html` | Route each visitor type to the right service and to booking |
+| About | `about.html` | Sell the person behind the business |
+| Service (×2–4) | `<service-slug>.html` | One page per core service or service group; ranks for "service + city" |
+| Resources | `resources.html` | FAQ, what-to-bring checklists, helpful links |
+| Contact | `contact.html` | Booking widget (`#book`) + form (`#intake`) + map |
+| Legal | `privacy.html`, `terms.html` | Required |
+
+Nav order: About, service pages, Resources, Contact, then one booking button set apart on the right. Nav labels name the service ("Tax Services", not "Services 1"). Add a client-portal link only if the client has one. Every button-shaped CTA on every page follows the CTA-intent-routing table above.
+
+#### Section rhythm
+
+Alternate three surface tones down every page: a light neutral, the brand's dark color, and plain white. Two neighboring sections never share a tone. Dark is reserved for moments that need weight: the owner intro, the audience split, the closing CTA. Each section does one job and carries at most one primary button.
+
+#### Home page — strict order
+
+1. Hero
+2. Meet the Owner
+3. Who We Serve
+4. Services Grid
+5. Why Choose Us
+6. How It Works
+7. Proof (reviews, licenses, badges)
+8. Closing CTA
+9. Footer
+
+Optional: a short Sister-Brand / Referral callout between 4 and 5 when the business sends some work elsewhere.
+
+##### Hero
+- H1 names the service category and the city: "Tax & Accounting in Crosby, TX", not a slogan. ≤ 9 words.
+- One supporting sentence. Primary button → `#book`. One secondary text link → the services grid is allowed here because LOCAL is nav-driven.
+- Phone number visible as a `tel:` text link on mobile, above the fold.
+- Schema: page-root `LocalBusiness` (see SEO floor).
+
+##### Meet the Owner
+- Sits second on purpose. Local buyers hire a person, so LOCAL overrides the HOME gotcha about keeping founders below the offer.
+- Real photo, name, credential or license, years of experience, two sentences. Button → `/about`.
+- Schema: `Person` as `founder` of the page-root `LocalBusiness`.
+
+##### Who We Serve
+- Two or three side-by-side panels, one per customer type (e.g. Individuals / Businesses). Each has one line of copy and its own button to the page that fits that customer.
+- Stacks to one column on mobile.
+
+##### Services Grid
+- One card per service: name + one line + link to its page. 3–6 cards.
+- Link text names the service ("Bookkeeping services"). Never "Click here" or "Learn more" — it wastes the internal-link keyword and fails WCAG link-purpose.
+
+##### Why Choose Us
+- Exactly three differentiators: icon + short heading + one sentence. Specific to this business (credential, response time, guarantee), not "quality service."
+
+##### How It Works
+- Three or four numbered steps from first contact to ongoing service. Use `<ol>`. Numbers are correct here because it is a real sequence.
+
+##### Proof
+- 3+ real reviews with name and source, star rating, license numbers, association badges. The reference site had none; LOCAL requires it.
+- If the client has no reviews yet, show licenses and credentials only and flag it in the final response. Never fabricate reviews.
+- Schema: `Review` + `AggregateRating` only when the reviews are real and shown on the page.
+
+##### Closing CTA
+- Short headline, one sentence, the same booking button as the hero.
+- A scrolling marquee strip is allowed once per page at most. It is decoration: `aria-hidden="true"`, never inside a heading tag, pauses on hover/focus, and is static under `prefers-reduced-motion`.
+
+##### Footer
+- Three columns: Location (address or service area, hours, Static Map per rule #6), Contact (`tel:` and `mailto:` links), Socials (include the Google Business Profile link).
+- Business name is a `<p>` or logo, never an `<h1>`.
+- Newsletter signup only if the client will actually send one, and only after a test submission lands.
+- Industry disclaimer line where needed (tax, legal, medical).
+
+#### Service page — strict order
+
+1. Page header — H1 is the service plus the city
+2. Promise line — one outcome sentence + booking button
+3. What's Included — `<details>` accordion, one item per sub-service, 2–3 sentences inside each
+4. Who It's For — three audience cards
+5. How It Works — three steps specific to this service
+6. FAQ — 3–5 questions specific to this service
+7. Closing CTA — service-specific label ("Schedule a bookkeeping consultation")
+
+When one page covers several related services, add jump links under the header and repeat blocks 3–4 per service with alternating tones.
+
+Minimum 500 words of real copy per service page. Accordions help scanning; they do not replace the copy. Schema: `Service` with `provider` pointing at the `LocalBusiness`, `areaServed`, plus `FAQPage` and `BreadcrumbList`.
+
+#### Other pages
+
+- **About**: header → owner story with photo → approach (three values) → credentials as a four-item stat row → how we work (reuse the steps) → closing CTA.
+- **Resources**: header → intro line → helpful external links → "what to bring" checklists split by customer type → FAQ of 6–10 real questions (`FAQPage` schema) → "didn't find your answer" CTA → `/contact#intake`.
+- **Contact**: H1 → one line on what happens next → booking widget at `#book` → divider → form at `#intake` (name, email, phone, service wanted, message) → phone, email, address, hours and the Static Map beside it.
+
+#### SEO floor — required on every LOCAL build
+
+Each line is something the reference site got wrong. These tighten, not replace, the SEO Engineering Layer.
+
+- **One H1 per page, in `<main>`, containing the service and the city.** Never use a heading tag for body text, a decorative symbol, a marquee, or the footer business name. Never pick a heading level for its font size.
+- **Unique `<title>` per page, 50–60 characters**: `Service in City, ST | Business Name`. No builder leftovers ("Contact 2").
+- **Unique meta description per page, ~150 characters**, with the service, the city and the action.
+- **URLs named for the service** (`/tax-services`, not `/services-content`).
+- **`LocalBusiness` JSON-LD on every page**, using the closest subtype (`AccountingService`, `Plumber`, `HairSalon`, `HVACBusiness`…): `name`, `address` or `areaServed`, `telephone`, `openingHoursSpecification`, `url`, `geo`, `sameAs`. A bare `WebSite` or `Organization` block is not enough for a local client.
+- **City and state appear** in the hero, at least one H2, every title, and the footer.
+- **Phone is a `tel:` link and email is a `mailto:` link** in header and footer.
+- **Alt text on every content image**; `alt=""` on decorative ones.
+- **Open Graph title, description and image on every page**, not just the home page.
+- **Custom favicon.** No links to unused builder pages (`/cart`).
+- **One canonical home URL.** Do not publish a duplicate `/home`.
+- **Do not block AI crawlers** (GPTBot, ClaudeBot, Google-Extended) in `robots.txt` unless the client asks. Being readable by assistants is part of being found.
+- **Home page total weight under 1.5 MB.** The reference shipped about 4 MB.
+- **Submit every form once before handover** and confirm the lead arrives.
+
+#### Accessibility
+
+LOCAL builds meet WCAG 2.2 Level AA, applied while coding rather than checked afterwards. Minimum: 4.5:1 text contrast on all three surface tones, visible keyboard focus, `<details>` or real `<button aria-expanded>` for accordions, visible labels on every form field, 44px tap targets.
+
+#### Responsive requirements
+
+- **Desktop**: Who We Serve is 2- or 3-up; Services Grid is 3-up; Why Choose Us is 3-up; How It Works is a horizontal row.
+- **Mobile**: full 1-column collapse. Services Grid stays a vertical list, not a horizontal scroller (each card is a ranking link people need to see). Sticky bottom bar with "Call" (`tel:` text affordance) and "Book" is allowed.
+- **Test widths**: 360, 390, 768, 1366, 1440.
+
+#### Theme adaptation
+
+Do not apply DeskWolf property tokens (gold money moments, onyx) to client sites. Derive the three surface tones and one accent from the client's existing brand, then validate with the Theme pass. The primary booking button uses the accent everywhere; nothing else does.
+
+#### Gotchas
+
+- Don't publish a service page under 500 words and call it done.
+- Don't put the city only in the footer.
+- Don't use a PO Box as the schema address for a service-area business; use `areaServed` and omit the street address.
+- Don't label a button "Call" unless it dials (see CTA-intent-routing).
+- Don't ship a newsletter form with no destination.
+- Don't copy the reference site's look. Cream background + serif display + one dark accent is also the most common AI-default palette, so only land there if the client's brand already lives there.
+- Don't fake reviews, ratings, or "since YYYY" claims. Real or omit.

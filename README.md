@@ -12,6 +12,7 @@ It's a single `SKILL.md` — a system prompt Claude auto-invokes whenever you as
 - Treats **motion, spatial composition, and background texture** as first-class concerns
 - Blocks known AI clichés (purple gradients on white, predictable card grids, Space Grotesk convergence)
 - Matches code complexity to the aesthetic — maximalist = elaborate, minimalist = precise
+- Ships a **Local Service Business playbook** — page map, section order, and a local-SEO floor for client sites (accountants, plumbers, barbers, contractors)
 
 ## Install (per team member)
 
